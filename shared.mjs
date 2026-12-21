@@ -270,7 +270,7 @@ function gatewayDecimal(value, label) {
 }
 
 function isMainnetChain(name) {
-  return name.startsWith('Q-main-net-');
+  return name === 'Q-Mainnet-1' || name.startsWith('Q-main-net-');
 }
 
 function isPublicChain(core, name) {
@@ -418,8 +418,8 @@ class Network {
   static mainnet() {
     return new Network({
       name: 'mainnet',
-      chainId: 'Q-main-net-1',
-      rpcUrl: null,
+      chainId: 'Q-Mainnet-1',
+      rpcUrl: 'https://rpc.quantova.org',
       explorerUrl: 'https://qvmscan.io',
       isMainnet: true,
       genesisHash: NETWORK_DEFAULTS.mainnetGenesisHash || null,

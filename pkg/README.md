@@ -18,7 +18,7 @@ npm install @quantovainc/qcore
 ```js
 const { Client, Network, core, generateSeed } = require('@quantovainc/qcore');
 
-const GATEWAY = 'https://q-test-net-0001.quantova.org';
+const GATEWAY = 'https://practice-rpc.quantova.org';
 
 async function main() {
   // Create an account. The seed is the only backup and it never leaves the device.
@@ -30,14 +30,14 @@ async function main() {
   const to = core.address(seed, 1n);
   console.log('from', from);
 
-  // Open a client against a node you trust. The address above is the public testnet
+  // Open a client against a node you trust. The address above is the public practice
   // gateway. A remote gateway must be https, plaintext http is allowed only to a loopback node.
   const client = new Client(GATEWAY, { network: Network.testnet() });
 
   // A fixed ceiling your app is willing to pay in fees, chosen here and never read back from the gateway.
   const MAX_FEE_QUON = '2000';
 
-  // A new account holds nothing, so take testnet funds before anything else.
+  // A new account holds nothing, so take faucet funds before anything else.
   // The faucet sends 10, 50 or 100 TQTOV to one address at a time.
   await fetch(GATEWAY + '/faucet/api/claim', {
     method: 'POST',
@@ -75,7 +75,7 @@ A runnable copy of this lives in [examples/quickstart.js](examples/quickstart.js
 
 ## Security posture
 
-Every signature is ML-DSA-65 as standardised in FIPS 204, and addresses and transaction digests are built with SHA-3. There is no elliptic curve anywhere in this package, no secp256k1 and no ECDSA. When you send through the Client you pass a maximum fee that you choose yourself, and the Client refuses to sign when the gateway reports a fee above it, so a hostile gateway cannot inflate the fee and drain the balance. The Client also refuses an unsafe transport. A remote gateway must be reached over https, and plaintext http is allowed only to a loopback node, because a fee and a nonce read back over plaintext could be rewritten on the wire. The Quantova stack has been independently audited by [NioLabs](https://niolabs.io), and this package together with the Quantova cryptography and chain are covered by a live public bug bounty with [HackenProof](https://hackenproof.com/programs/quantova) where independent security researchers continue to test the code for rewards. The package is at the testnet stage.
+Every signature is ML-DSA-65 as standardised in FIPS 204, and addresses and transaction digests are built with SHA-3. There is no elliptic curve anywhere in this package, no secp256k1 and no ECDSA. When you send through the Client you pass a maximum fee that you choose yourself, and the Client refuses to sign when the gateway reports a fee above it, so a hostile gateway cannot inflate the fee and drain the balance. The Client also refuses an unsafe transport. A remote gateway must be reached over https, and plaintext http is allowed only to a loopback node, because a fee and a nonce read back over plaintext could be rewritten on the wire. The Quantova stack has been independently audited by [NioLabs](https://niolabs.io), and this package together with the Quantova cryptography and chain are covered by a live public bug bounty with [HackenProof](https://hackenproof.com/programs/quantova) where independent security researchers continue to test the code for rewards. The Quantova network is live on mainnet and this package targets the live network, and the faucet flow above runs on the public practice network where developers rehearse against the faucet asset TQTOV before they move to mainnet.
 
 ## What this library is for
 
@@ -125,8 +125,8 @@ never be wiped.
 
 The Client checks every number the gateway reports before it signs. A fee or balance must be a string of
 the ASCII digits zero to nine, a nonce or head height must be a JSON integer, and the head is either verified
-against a trusted validator roster or bounded by the genesis time and block rate of the network. The testnet
-carries both in the compiled core; on a private chain pass `genesisSecs` and `blocksPerSec` in the Network, and
+against a trusted validator roster or bounded by the genesis time and block rate of the network. The live network
+carries both in the compiled core, and on a private chain you pass `genesisSecs` and `blocksPerSec` in the Network, and
 a client with neither a roster nor a chain clock refuses to sign. A public network always needs a verified head.
 Every Client in a process shares one signing session per chain and account, so two clients never sign two
 transactions at one nonce, and a nonce the gateway reports below the one already reached is refused unless you
@@ -187,7 +187,7 @@ digit strings, non negative BigInt values, or non negative safe integers, and an
 before the seed reaches the compiled core.
 
 A Client opened for a plain url with no network signs only for a private chain. It refuses the public
-testnet and any `Q-main-net-` chain until you name the network, with `Network.testnet()`, a mainnet
+practice network and any `Q-main-net-` chain until you name the network, with `Network.testnet()`, a mainnet
 network and `acknowledgeMainnet: true`, or `expectedChainId`. An expected nonce you pass must be the
 nonce the gateway reports, because the chain admits only the next nonce of an account.
 
