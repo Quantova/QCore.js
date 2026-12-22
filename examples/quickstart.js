@@ -1,11 +1,11 @@
 // Copyright 2026 Quantova Inc
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 
-const { Client, Network, core, generateSeed } = require('@quantovainc/qcore');
+const { Client, core, generateSeed } = require('@quantovainc/qcore');
 
 const MAX_FEE_QUON = '2000';
 
-const GATEWAY = process.env.QTV_GATEWAY || 'https://q-test-net-01.quantova.org';
+const GATEWAY = process.env.QTV_GATEWAY || 'https://practice-rpc.quantova.org';
 
 async function settle(client, address, ready) {
   for (let i = 0; i < 40; i += 1) {
@@ -28,7 +28,7 @@ async function main() {
   console.log('from', from);
   console.log('to  ', to);
 
-  const client = new Client(GATEWAY, { network: Network.testnet() });
+  const client = new Client(GATEWAY);
 
   const claim = await fetch(GATEWAY + '/faucet/api/claim', {
     method: 'POST',
