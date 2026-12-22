@@ -1493,11 +1493,11 @@ export function submit_body(tx_hex) {
 }
 
 /**
- * @returns {bigint}
+ * @returns {bigint | undefined}
  */
 export function testnetBlocksPerSec() {
     const ret = wasm.testnetBlocksPerSec();
-    return BigInt.asUintN(64, ret);
+    return ret[0] === 0 ? undefined : BigInt.asUintN(64, ret[1]);
 }
 
 /**
@@ -1546,11 +1546,11 @@ export function testnetGenesisHash() {
 }
 
 /**
- * @returns {bigint}
+ * @returns {bigint | undefined}
  */
 export function testnetGenesisSecs() {
     const ret = wasm.testnetGenesisSecs();
-    return BigInt.asUintN(64, ret);
+    return ret[0] === 0 ? undefined : BigInt.asUintN(64, ret[1]);
 }
 
 /**

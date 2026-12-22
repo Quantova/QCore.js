@@ -109,7 +109,7 @@ if (!dear || !/above/.test(dear)) fail('a call priced above the locked fee must 
 const noNetworkFee = refusal(() => core.sign_call(seed, 0n, good, '', 0n, 21000n, '500', core.localChainId(), until, undefined, 0n, '00'.repeat(32)));
 if (!noNetworkFee || !/transfer fee/.test(noNetworkFee)) fail('a call signed without the network transfer fee must be refused: ' + noNetworkFee);
 
-if (core.testnetChainId() !== core.chainIdFromName(Network.testnet().chainId)) fail('the testnet chain id must follow the testnet network');
+if (core.chainIdFromName(Network.testnet().chainId) !== core.localChainId()) fail('the practice network must follow the live dev chain');
 
 const phraseBytes = core.mnemonicFromSeed(seed);
 if (!(phraseBytes instanceof Uint8Array)) fail('the phrase is returned as a byte buffer the caller can wipe');

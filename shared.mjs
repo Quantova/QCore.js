@@ -274,8 +274,7 @@ function isMainnetChain(name) {
 }
 
 function isPublicChain(core, name) {
-  const testnetName = NETWORK_DEFAULTS.testnetChainName;
-  if (testnetName && BigInt(core.chainIdFromName(name)) === BigInt(core.chainIdFromName(testnetName))) {
+  if (typeof core.testnetChainId === 'function' && BigInt(core.chainIdFromName(name)) === BigInt(core.testnetChainId())) {
     return true;
   }
   return name.startsWith('Q-test-net-') || isMainnetChain(name);

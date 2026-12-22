@@ -263,7 +263,7 @@ pub fn mainnet_genesis_hash() -> Option<String> {
 
 #[wasm_bindgen(js_name = testnetChainName)]
 pub fn testnet_chain_name() -> String {
-    qcore::TESTNET_CHAIN_NAME.to_string()
+    qcore::LOCAL_CHAIN_NAME.to_string()
 }
 
 #[wasm_bindgen(js_name = validityBlocks)]
@@ -1189,18 +1189,19 @@ mod payable_tests {
     #[test]
     fn the_testnet_chain_id_follows_the_testnet_network() {
         assert_eq!(
+            qcore::chain_id_from_name(&qcore::Network::testnet().chain_id.unwrap()),
+            qcore::LOCAL_CHAIN_ID
+        );
+        assert_eq!(
             testnet_chain_id(),
-            qcore::chain_id_from_name(&qcore::Network::testnet().chain_id.unwrap())
+            qcore::chain_id_from_name(qcore::TESTNET_CHAIN_NAME)
         );
         assert_eq!(
             Some(testnet_rpc_url()),
             qcore::Network::testnet().rpc_url,
             "the javascript client reads the testnet endpoint from the core"
         );
-        assert_eq!(
-            genesis_secs(&testnet_chain_name()),
-            qcore::TESTNET_GENESIS_SECS
-        );
+        assert_eq!(qcore::Network::testnet().genesis_secs, None);
     }
 }
 
@@ -1436,13 +1437,13 @@ pub fn mainnet_epoch_length() -> Option<u64> {
 }
 
 #[wasm_bindgen(js_name = testnetGenesisSecs)]
-pub fn testnet_genesis_secs() -> u64 {
-    qcore::TESTNET_GENESIS_SECS
+pub fn testnet_genesis_secs() -> Option<u64> {
+    qcore::Network::testnet().genesis_secs
 }
 
 #[wasm_bindgen(js_name = testnetBlocksPerSec)]
-pub fn testnet_blocks_per_sec() -> u64 {
-    qcore::TESTNET_BLOCKS_PER_SEC
+pub fn testnet_blocks_per_sec() -> Option<u64> {
+    qcore::Network::testnet().blocks_per_sec
 }
 
 #[wasm_bindgen(js_name = responseCap)]

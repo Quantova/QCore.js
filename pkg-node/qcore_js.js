@@ -1550,11 +1550,11 @@ function submit_body(tx_hex) {
 exports.submit_body = submit_body;
 
 /**
- * @returns {bigint}
+ * @returns {bigint | undefined}
  */
 function testnetBlocksPerSec() {
     const ret = wasm.testnetBlocksPerSec();
-    return BigInt.asUintN(64, ret);
+    return ret[0] === 0 ? undefined : BigInt.asUintN(64, ret[1]);
 }
 exports.testnetBlocksPerSec = testnetBlocksPerSec;
 
@@ -1608,11 +1608,11 @@ function testnetGenesisHash() {
 exports.testnetGenesisHash = testnetGenesisHash;
 
 /**
- * @returns {bigint}
+ * @returns {bigint | undefined}
  */
 function testnetGenesisSecs() {
     const ret = wasm.testnetGenesisSecs();
-    return BigInt.asUintN(64, ret);
+    return ret[0] === 0 ? undefined : BigInt.asUintN(64, ret[1]);
 }
 exports.testnetGenesisSecs = testnetGenesisSecs;
 

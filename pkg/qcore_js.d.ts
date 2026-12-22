@@ -128,7 +128,7 @@ export function storageValueReported(response: string, slot_key_hex: string): st
 
 export function submit_body(tx_hex: string): string;
 
-export function testnetBlocksPerSec(): bigint;
+export function testnetBlocksPerSec(): bigint | undefined;
 
 export function testnetChainId(): bigint;
 
@@ -138,7 +138,7 @@ export function testnetEpochLength(): bigint | undefined;
 
 export function testnetGenesisHash(): string | undefined;
 
-export function testnetGenesisSecs(): bigint;
+export function testnetGenesisSecs(): bigint | undefined;
 
 export function testnetRosterCommitment(): string | undefined;
 

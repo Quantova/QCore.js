@@ -18,8 +18,6 @@ npm install @quantovainc/qcore
 ```js
 const { Client, Network, core, generateSeed } = require('@quantovainc/qcore');
 
-const GATEWAY = 'https://practice-rpc.quantova.org';
-
 async function main() {
   // Create an account. The seed is the only backup and it never leaves the device.
   const seed = generateSeed();
@@ -30,23 +28,17 @@ async function main() {
   const to = core.address(seed, 1n);
   console.log('from', from);
 
-  // Open a client against a node you trust. The address above is the public practice
-  // gateway. A remote gateway must be https, plaintext http is allowed only to a loopback node.
-  const client = new Client(GATEWAY, { network: Network.testnet() });
+  // Open a client against the live mainnet. The mainnet network carries its own gateway, the
+  // pinned genesis, the validator roster commitment and the epoch length, and acknowledgeMainnet
+  // is required because a mainnet transaction moves real value.
+  const client = new Client(Network.mainnet().rpcUrl, { network: Network.mainnet(), acknowledgeMainnet: true });
 
   // A fixed ceiling your app is willing to pay in fees, chosen here and never read back from the gateway.
   const MAX_FEE_QUON = '2000';
 
-  // A new account holds nothing, so take faucet funds before anything else.
-  // The faucet sends 10, 50 or 100 TQTOV to one address at a time.
-  await fetch(GATEWAY + '/faucet/api/claim', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ address: from, amount: 10 }),
-  });
-
-  // The faucet pays you with a transaction, so wait for the balance to arrive before spending it.
-  for (let i = 0; i < 40; i += 1) {
+  // A new account holds nothing. Fund this address with a transfer of QTOV from an account that
+  // already holds it, such as an exchange withdrawal, then wait for the balance to arrive.
+  for (let i = 0; i < 60; i += 1) {
     const funded = await client.account(from).catch(() => null);
     if (funded && BigInt(funded.balance || 0) > 0n) break;
     await new Promise((wake) => setTimeout(wake, 1500));
@@ -75,7 +67,7 @@ A runnable copy of this lives in [examples/quickstart.js](examples/quickstart.js
 
 ## Security posture
 
-Every signature is ML-DSA-65 as standardised in FIPS 204, and addresses and transaction digests are built with SHA-3. There is no elliptic curve anywhere in this package, no secp256k1 and no ECDSA. When you send through the Client you pass a maximum fee that you choose yourself, and the Client refuses to sign when the gateway reports a fee above it, so a hostile gateway cannot inflate the fee and drain the balance. The Client also refuses an unsafe transport. A remote gateway must be reached over https, and plaintext http is allowed only to a loopback node, because a fee and a nonce read back over plaintext could be rewritten on the wire. The Quantova stack has been independently audited by [NioLabs](https://niolabs.io), and this package together with the Quantova cryptography and chain are covered by a live public bug bounty with [HackenProof](https://hackenproof.com/programs/quantova) where independent security researchers continue to test the code for rewards. The Quantova network is live on mainnet and this package targets the live network, and the faucet flow above runs on the public practice network where developers rehearse against the faucet asset TQTOV before they move to mainnet.
+Every signature is ML-DSA-65 as standardised in FIPS 204, and addresses and transaction digests are built with SHA-3. There is no elliptic curve anywhere in this package, no secp256k1 and no ECDSA. When you send through the Client you pass a maximum fee that you choose yourself, and the Client refuses to sign when the gateway reports a fee above it, so a hostile gateway cannot inflate the fee and drain the balance. The Client also refuses an unsafe transport. A remote gateway must be reached over https, and plaintext http is allowed only to a loopback node, because a fee and a nonce read back over plaintext could be rewritten on the wire. The Quantova stack has been independently audited by [NioLabs](https://niolabs.io), and this package together with the Quantova cryptography and chain are covered by a live public bug bounty with [HackenProof](https://hackenproof.com/programs/quantova) where independent security researchers continue to test the code for rewards. The Quantova network is live on mainnet and this package targets the live network, and a separate public practice network lets developers rehearse against the faucet asset TQTOV before they move to mainnet.
 
 ## What this library is for
 
