@@ -127,6 +127,9 @@ export interface QCore {
   assetSupplyBody(issuer: string): string;
   seedFromMnemonic(phrase: string | Uint8Array): Uint8Array;
   seedFromMnemonicBytes(phrase: Uint8Array): Uint8Array;
+  phraseToQ2(phrase: string): string;
+  q2ToPhrase(q2: string): string;
+  isQ2(raw: string): boolean;
   genesisSecs(chain_name: string): bigint;
   headCeiling(chain_name: string, wall_secs: WholeNumber): bigint;
   boundedValidUntil(

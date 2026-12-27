@@ -170,6 +170,24 @@ pub fn seed_from_mnemonic_bytes(phrase: &[u8]) -> Result<Vec<u8>, JsError> {
     seed
 }
 
+#[wasm_bindgen(js_name = phraseToQ2)]
+pub fn phrase_to_q2(mut phrase: String) -> String {
+    let q2 = qcore::phrase_to_q2(&phrase);
+    phrase.zeroize();
+    q2
+}
+
+#[wasm_bindgen(js_name = q2ToPhrase)]
+pub fn q2_to_phrase(q2: String) -> Result<String, JsError> {
+    let phrase = qcore::q2_to_phrase(&q2).map_err(|e| JsError::new(&e))?;
+    Ok(phrase.as_str().to_string())
+}
+
+#[wasm_bindgen(js_name = isQ2)]
+pub fn is_q2(raw: &str) -> bool {
+    qcore::is_q2(raw)
+}
+
 #[wasm_bindgen(js_name = genesisSecs)]
 pub fn genesis_secs(chain_name: &str) -> u64 {
     qcore::genesis_secs(chain_name)
