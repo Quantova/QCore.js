@@ -9,18 +9,19 @@ permissions:
 
 jobs:
   ai-disclosure:
-    # Org owners and members pass straight through. Every outside contributor is bound.
-    if: >-
-      github.event.pull_request.author_association != 'OWNER' &&
-      github.event.pull_request.author_association != 'MEMBER' &&
-      github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     steps:
       - name: enforce the AI disclosure
         env:
           BODY: ${{ github.event.pull_request.body }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
+          ASSOC: ${{ github.event.pull_request.author_association }}
+          UTYPE: ${{ github.event.pull_request.user.type }}
         run: |
+          if [ "$ASSOC" = "OWNER" ] || [ "$ASSOC" = "MEMBER" ] || [ "$UTYPE" = "Bot" ]; then
+            echo "$AUTHOR passes straight through as an owner member or bot"
+            exit 0
+          fi
           yes_count=$(printf '%s\n' "$BODY" | grep -ciE '\[x\][[:space:]]*AI tools helped' || true)
           no_count=$(printf '%s\n' "$BODY" | grep -ciE '\[x\][[:space:]]*No AI tools were used' || true)
           if [ $((yes_count + no_count)) -ne 1 ]; then
