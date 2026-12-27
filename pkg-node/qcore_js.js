@@ -702,6 +702,18 @@ function indexFitsPath(index, steps_json) {
 exports.indexFitsPath = indexFitsPath;
 
 /**
+ * @param {string} raw
+ * @returns {boolean}
+ */
+function isQ2(raw) {
+    const ptr0 = passStringToWasm0(raw, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ret = wasm.isQ2(ptr0, len0);
+    return ret !== 0;
+}
+exports.isQ2 = isQ2;
+
+/**
  * @returns {bigint}
  */
 function localChainId() {
@@ -1005,6 +1017,52 @@ function parseEvents(response) {
     }
 }
 exports.parseEvents = parseEvents;
+
+/**
+ * @param {string} phrase
+ * @returns {string}
+ */
+function phraseToQ2(phrase) {
+    let deferred2_0;
+    let deferred2_1;
+    try {
+        const ptr0 = passStringToWasm0(phrase, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.phraseToQ2(ptr0, len0);
+        deferred2_0 = ret[0];
+        deferred2_1 = ret[1];
+        return getStringFromWasm0(ret[0], ret[1]);
+    } finally {
+        wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+    }
+}
+exports.phraseToQ2 = phraseToQ2;
+
+/**
+ * @param {string} q2
+ * @returns {string}
+ */
+function q2ToPhrase(q2) {
+    let deferred3_0;
+    let deferred3_1;
+    try {
+        const ptr0 = passStringToWasm0(q2, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.q2ToPhrase(ptr0, len0);
+        var ptr2 = ret[0];
+        var len2 = ret[1];
+        if (ret[3]) {
+            ptr2 = 0; len2 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred3_0 = ptr2;
+        deferred3_1 = len2;
+        return getStringFromWasm0(ptr2, len2);
+    } finally {
+        wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+    }
+}
+exports.q2ToPhrase = q2ToPhrase;
 
 /**
  * @param {string} method

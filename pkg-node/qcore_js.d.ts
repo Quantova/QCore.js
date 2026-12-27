@@ -66,6 +66,8 @@ export function headerHeight(header_hex: string): bigint;
 
 export function indexFitsPath(index: bigint, steps_json: string): boolean;
 
+export function isQ2(raw: string): boolean;
+
 export function localChainId(): bigint;
 
 export function lookalikeOf(candidate: string, known: string[]): string | undefined;
@@ -95,6 +97,10 @@ export function orderSigner(seed_bytes: Uint8Array | number[], index: bigint): s
 export function packSymbol(symbol: string): bigint;
 
 export function parseEvents(response: string): string;
+
+export function phraseToQ2(phrase: string): string;
+
+export function q2ToPhrase(q2: string): string;
 
 export function responseCap(method: string): bigint;
 
